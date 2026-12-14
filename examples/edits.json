@@ -1,0 +1,38 @@
+{
+  "author": "AI reviewer",
+  "edits": [
+    {
+      "find": "thirty (30) days",
+      "replace": "forty-five (45) days"
+    },
+    {
+      "find": "unreasonably withheld or delayed",
+      "replace": "unreasonably withheld or materially delayed"
+    },
+    {
+      "find": "$2,000,000",
+      "replace": "$5,000,000"
+    },
+    {
+      "insert_after": "Neither party is liable for indirect or consequential loss.",
+      "text": "Nothing in this Agreement limits liability for fraud."
+    },
+    {
+      "delete_paragraph": "Fees are fixed for the first twelve (12) months."
+    },
+    {
+      "find": "email or through the customer portal",
+      "replace": "email or through the secure customer portal"
+    },
+    {
+      "find": "Draft for discussion",
+      "replace": "Draft 2 for discussion",
+      "in": "header"
+    },
+    {
+      "find": "1 March 2027",
+      "replace": "1 April 2027",
+      "in": "footnote"
+    }
+  ]
+}
