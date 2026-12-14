@@ -1,0 +1,46 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.11", "3.12", "3.13", "3.14"]
+        include:
+          - os: windows-latest
+            python: "3.14"
+          - os: macos-latest
+            python: "3.14"
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Benchmark (30 made-up agreements, without Word)
+        run: python bench/run.py --docs 30 --out "$RUNNER_TEMP/bench" --results "$RUNNER_TEMP/results.md"
+      - name: Install and run the command line
+        run: |
+          python -m pip install .
+          redline --version
+          redline config claude
+          redline verify examples/services-agreement.docx examples/services-agreement.redline.docx
+          if redline verify examples/services-agreement.docx examples/sneaky.redline.docx; then
+            echo "verify passed a redline with hidden changes" && exit 1
+          fi
