@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "redline"
+version = "0.1.0"
+description = "AI edits to Word files as honest tracked changes, and a checker that proves any redline shows every change it makes."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Jason Moshiri" }]
+keywords = ["docx", "word", "tracked-changes", "redline", "mcp", "model-context-protocol", "legal-tech", "ai-agents"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Legal Industry",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Office/Business :: Office Suites",
+    "Topic :: Text Processing :: Markup :: XML",
+]
+dependencies = []
+
+[project.scripts]
+redline = "redline.cli:main"
+
+[project.urls]
+Repository = "https://github.com/Jasonmoshiri/redline"
+
+[tool.setuptools.packages.find]
+where = ["src"]
